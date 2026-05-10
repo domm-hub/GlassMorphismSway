@@ -1,0 +1,176 @@
+set $mod Mod4
+font pango:FiraCode Nerd Font 10
+
+# Autostart
+exec --no-startup-id nm-applet
+exec mako
+exec_always pkill waybar; waybar
+
+# MacBook Input & Output
+output eDP-1 scale 1.2
+input type:keyboard {
+    xkb_layout de
+    xkb_variant mac
+}
+
+# --- SwayFX Eye Candy ---
+corner_radius 12
+shadows enable
+shadow_blur_radius 20
+shadow_color #0000007F
+gaps inner 12
+gaps outer 5
+blur enable
+blur_passes 3
+blur_radius 5
+default_dim_inactive 0.1
+output * bg ~/BG.png fill
+
+# Keybindings
+bindsym $mod+Return exec foot
+bindsym $mod+Shift+q kill
+bindsym $mod+d exec wofi --show drun
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec echo -e "Yes\nNo" | wofi -dmenu -p "Exit Sway?" --width 200 --lines 2 -i | grep -q "Yes" && swaymsg exit
+
+bindsym $mod+Shift+space floating toggle; [tiling] border pixel 0; [floating] border normal
+bindsym $mod+f fullscreen toggle
+
+
+# Resizing containers
+mode "resize" {
+        # These bindings trigger as soon as you enter the resize mode
+        # Pressing left will shrink the window’s width.
+        # Pressing right will grow the window’s width.
+        # Pressing up will shrink the window’s height.
+        # Pressing down will grow the window’s height.
+        bindsym j resize shrink width 10 px or 10 ppt
+        bindsym k resize grow height 10 px or 10 ppt
+        bindsym l resize shrink height 10 px or 10 ppt
+        bindsym semicolon resize grow width 10 px or 10 ppt
+
+        # same bindings, but for the arrow keys
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+
+        # back to normal: Enter or Escape or $mod+r
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+
+# Focus/Move
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+r mode "resize"
+bindsym $mod+Shift+h exec ~/.config/sway/help_menu.sh
+
+
+# Workspaces
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+bindsym $mod+v splitv
+bindsym $mod+b splith
+
+
+# Media Keys
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# Waybar handles the status display now, so no bar {} block needed here.
+
+# --- Ultra-Sleek Window Decorations ---
+
+# 1. Global Defaults (Set these first)
+default_border pixel 0
+default_floating_border normal
+smart_borders on
+smart_gaps on
+
+# 2. Force Tiling Windows to be Borderless
+# This ensures that when a window "returns" from floating, it loses its border
+for_window [tiling] border pixel 0
+
+# 3. Force Floating Windows to have Title Bars
+for_window [floating] border normal
+
+# 4. Specific App Overrides (Optional)
+# Since you're using [tiling] above, these are often redundant
+# but can be kept for initial launch consistency.
+for_window [app_id="firefox"] border pixel 0
+for_window [class="zed"] border pixel 0
+for_window [app_id="code"] opacity 0.8
+for_window [app_id="foot"] opacity 0. opacity 0.66
+
+
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec udiskie
+
+
+# 1. Enable the Glass Engine
+blur on
+blur_passes 3
+blur_radius 7
+corner_radius 10
+
+# 2. Window Shadows (Corrected Commands)
+shadows on
+shadow_blur_radius 15
+shadow_color #00000077
+
+# 3. Glassmorphic Titlebar Colors
+# Backgrounds use HEX+Alpha (cc = 80% opacity, 99 = 60%, 66 = 40%)
+client.focused           #45475a #1e1e2ecc #cdd6f4 #45475a #45475a
+client.focused_inactive  #313244 #18182599 #bac2de #313244 #313244
+client.unfocused         #313244 #11111b66 #a6adc8 #313244 #313244
+
+# layer_effects "waybar" {
+#     blur enable
+#     shadows enable
+#     # Change this from 10 to 0
+#     corner_radius 0 
+# }

@@ -1,0 +1,158 @@
+/* Reset and Font Setup */
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: "AunoxLigi", "JetBrainsMono NF", "Font Awesome 6 Free";
+    font-size: 14px;
+}
+
+/* The Main Bar */
+window#waybar {
+    /* 0.25 transparency for that clean glass look */
+    background-color: rgba(24, 24, 37, 0.25);
+    
+    /* Set all corners to 0 for a sharp, rectangular look */
+    border-radius: 0;
+    
+    /* Subtle bottom line for separation on gray backgrounds */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    transition-property: background-color;
+    transition-duration: 0.5s;
+}
+
+
+/* Workspace Buttons - Minimal Glass */
+#workspaces button {
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.68);
+    padding: 2px 10px;
+    margin: 5px 3px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #bac2de;
+}
+
+#workspaces button.active {
+    background-color: #cba6f7;
+    color: #11111b;
+    min-width: 35px;
+    box-shadow: 0 0 10px rgba(203, 166, 247, 0.4);
+}
+
+#workspaces button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #f5e0dc;
+}
+
+/* Base Style for Status Modules */
+#memory,
+#custom-power,
+#battery,
+#backlight,
+#wireplumber,
+#network,
+#clock,
+#tray {
+    border-radius: 10px;
+    margin: 5px 3px;
+    padding: 0 12px;
+    /* Frosted glass look for individual chips */
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    color: #cdd6f4;
+}
+
+#memory.critical {
+    background-color: rgba(243, 139, 168, 0.8); /* Bright Red-ish */
+    color: #11111b;
+    /* Added 'infinite' and 'alternate' so it keeps moving back and forth */
+    animation: blink 1s linear infinite alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: rgba(136, 79, 95, 0.8); /* Dimmer Red-ish */
+        color: #cdd6f4;
+    }
+}
+
+#memory.warning {
+    color: rgb(245, 232, 2);
+}
+
+#backlight.high {
+    color: #d4d4d4;
+}
+
+#backlight.high-medium {
+    color: #f9e2af;
+}
+
+#backlight.medium {
+    color: #acabab;
+}
+
+#backlight.medium-low {
+    color: #252525;
+}
+
+#backlight.low {
+    color: #000000;
+}
+
+
+/* Clock - The Centerpiece */
+#clock {
+    background: rgba(203, 166, 247, 0.15);
+    color: #cba6f7;
+    border: 1px solid rgba(203, 166, 247, 0.3);
+    font-weight: bold;
+}
+
+/* Dynamic State Colors */
+#battery.charging {
+    color: #a6e3a1;
+}
+
+#battery.warning {
+    background-color: rgba(249, 226, 175, 0.2);
+    color: #f9e2af;
+}
+
+#battery.critical:not(.charging) {
+    background-color: rgba(243, 139, 168, 0.8);
+    color: #11111b;
+    animation: blink 0.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to { background-color: rgba(30, 30, 46, 0.5); color: #f38ba8; }
+}
+
+/* Specialized Modules */
+#custom-logo {
+    padding: 0 15px;
+    margin-left: 8px;
+    font-size: 18px;
+    color: #89b4fa;
+}
+
+#custom-power {
+    background-color: rgba(243, 139, 168, 0.1);
+    color: #f38ba8;
+    border: 1px solid rgba(243, 139, 168, 0.2);
+    margin-right: 8px;
+}
+
+/* Tooltips */
+tooltip {
+    border-radius: 12px;
+    background-color: rgba(17, 17, 27, 0.9);
+    border: 1px solid #cba6f7;
+}
+
+tooltip label {
+    color: #cdd6f4;
+    padding: 10px;
+}

@@ -1,0 +1,112 @@
+{
+    "layer": "top",
+    "position": "top",
+    "spacing": 4,
+    "height": 34,
+    "modules-left": [
+        "custom/logo",
+        "sway/workspaces" 
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "backlight",
+        "memory",
+        "network",
+        "wireplumber",
+        "battery",
+        "custom/power"
+    ],
+    "sway/workspaces": {
+        "on-click": "activate",
+        "format": "{icon}{name}{icon}",
+        "format-icons": {
+            "default": "",
+            "active":  ".",
+            "urgent":  "!"
+        }
+    },
+    "backlight": {
+        "format": "{icon} {percent:03d}%",
+        "format-icons": ["- ", "󰃞 ", "󰃟 ", "󰃝 ", "󰃠 ", "󰃡 ", "H "],
+        "on-scroll-up": "brightnessctl set 1%+",
+        "on-scroll-down": "brightnessctl set 1%-",
+        "min-length": 6,
+        "states": {
+            "high" : 80,
+            "high-medium": 60,
+            "medium": 40,
+            "medium-low": 20,
+            "low": 0
+        }
+    },
+    "memory": {
+        "interval": 10,
+        "format": "  {:03d}%",
+        "max-length": 10,
+        "states": {
+            "critical": 89,
+            "warning": 59,
+            "normal": 0
+        }
+    },
+    "tray": {
+        "spacing": 10
+    },
+    "clock": {
+        "tooltip-format": "{calendar}",
+        "format-alt": "  {:%a, %d %b %Y}",
+        "format": "  {:%I:%M %p}"
+    },
+    "network": {
+        "format-wifi": "{essid}: {signalStrength:03d}%",
+        "format-icons": ["[0%]", "[5%]", "[10%]", "[15%]", "[20%]", "[25%]", "[30%]", "[35%]", "[40%]", "[45%]", "[50%]", "[55%]", "[60%]", "[65%]", "[70%]", "[75%]", "[80%]", "[85%]", "[90%]", "[95%]", "[100%]"],
+        "format-ethernet": "[ETH]",
+        "format-alt": "[CONNECTING...]",
+        "format-disconnected": "[DISCONNECTED]",
+        "tooltip-format-wifi": "{icon} {essid}\n⇣{bandwidthDownBytes} ⇡{bandwidthUpBytes}",
+        "tooltip-format-ethernet": "[ETH] {ifname}\n⇣{bandwidthDownBytes} ⇡{bandwidthUpBytes}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "~/.config/rofi/wifi/wifi.sh &",
+        "on-click-right": "~/.config/rofi/wifi/wifinew.sh &",
+        "interval": 10
+    },
+    "wireplumber": {
+        "format": "{icon}  {volume:03d}%",
+        "format-bluetooth": "󰂰",
+        "tooltip-format": "Volume : {volume:03d}%",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "headphone": "",
+            "default": ["󰖀", "󰕾", ""]
+        },
+        "on-click": "pamixer -t",
+        "scroll-step": 1
+    },
+    "custom/logo": {
+        "format": "  ",
+        "tooltip": false,
+        "on-click": "~/.config/rofi/launchers/misc/launcher.sh &"
+    },
+    "battery": {
+        "format": "{capacity:03d}% {icon}",
+        "format-icons": {
+            "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+            "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+        },
+        "format-full": "Fully Charged ",
+        "interval": 15,
+        "states": {
+            "warning": 20,
+            "critical": 10
+        },
+        "tooltip": false
+    },
+    "custom/power": {
+        "format": "󰤆",
+        "tooltip": false,
+        "on-click": "~/.config/rofi/powermenu/type-2/powermenu.sh &"
+    }
+}
